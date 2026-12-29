@@ -63,7 +63,7 @@ Tips for working with Muse on this engine:
 - **Describe the feeling, not the code.** "The heavy fighter should feel slow but scary" is a great prompt; Muse will translate it into numbers.
 - **Send images.** Give Muse a drawing or photo of your character and ask it to turn it into a fighter.
 - **Ask it to publish.** Muse can push to your fork and enable GitHub Pages, so every version is playable online and shareable with a link.
-- **Keep the credits.** If you publish your fork, please keep a line like *"Built on Brawlers Engine by sciascillo"* — it's MIT-licensed, so it's not legally required, but it's appreciated. 🫖
+- **Keep the credits.** The MIT License requires you to keep the copyright notice and the license text (`LICENSE`) in all copies or substantial portions of the software. A visible line like *"Built on Brawlers Engine by sciascillo"* in your game is not required by the license, but it is appreciated.
 
 ### Project structure
 
@@ -128,7 +128,7 @@ Consigli per lavorare con Muse su questo motore:
 - **Descrivi la sensazione, non il codice.** "Il lottatore pesante deve sembrare lento ma spaventoso" è un'ottima richiesta; Muse la tradurrà in numeri.
 - **Manda immagini.** Dai a Muse un disegno o una foto del tuo personaggio e chiedigli di trasformarlo in un lottatore.
 - **Chiedigli di pubblicare.** Muse può caricare sul tuo fork e attivare GitHub Pages, così ogni versione è giocabile online e condivisibile con un link.
-- **Mantieni i crediti.** Se pubblichi il tuo fork, lascia per favore una riga tipo *"Costruito su Brawlers Engine di sciascillo"* — la licenza è MIT, quindi non è obbligatorio per legge, ma è apprezzato. 🫖
+- **Mantieni i crediti.** La licenza MIT richiede di mantenere l'avviso di copyright e il testo della licenza (`LICENSE`) in tutte le copie o parti sostanziali del software. Una riga visibile tipo *"Costruito su Brawlers Engine di sciascillo"* nel tuo gioco non è richiesta dalla licenza, ma è apprezzata.
 
 ### Struttura del progetto
 
@@ -150,3 +150,11 @@ Il codice è commentato in inglese e italiano, e le parti da modificare sono mar
 
 Fork it, make your own fighting game, and show the world. 🥊
 Fai un fork, crea il tuo picchiaduro e mostralo al mondo. 🥊
+
+---
+
+## Legal notes / Note legali
+
+**EN —** Brawlers Engine is an independent open-source project by sciascillo. It is not affiliated with, sponsored by, or endorsed by Meta. Muse and any other third-party names mentioned in this document belong to their respective owners and are mentioned only to describe how this engine can be used. The engine contains no third-party textures, sprites, characters, music, or sound files. If you add your own images, sprites, music, or other content to your fork, you are responsible for holding the rights to use and distribute that content. The software is provided "as is", without warranty of any kind, under the MIT License (see `LICENSE`).
+
+**IT —** Brawlers Engine è un progetto open source indipendente di sciascillo. Non è affiliato a Meta, né sponsorizzato o approvato da Meta. Muse e ogni altro nome di terzi citato in questo documento appartengono ai rispettivi proprietari e sono citati solo per descrivere come questo motore può essere usato. Il motore non contiene texture, sprite, personaggi, musiche o file audio di terzi. Se aggiungi al tuo fork immagini, sprite, musiche o altri contenuti tuoi, sei responsabile di detenere i diritti per usarli e distribuirli. Il software è fornito "così com'è", senza garanzie di alcun tipo, con licenza MIT (vedi `LICENSE`).
