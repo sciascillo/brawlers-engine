@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<!--
+  BRAWLERS ENGINE v0.1
+  A tiny, asset-free 2D fighting game engine in a single HTML file.
+  Un minuscolo motore per picchiaduro 2D in un solo file HTML, senza asset.
+
+  Created by sciascillo — https://github.com/sciascillo
+  Fork it, rename it, draw your own fighters, make it yours. (MIT License)
+  Fai un fork, rinominalo, disegna i tuoi lottatori, rendilo tuo. (Licenza MIT)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Brawlers Engine v0.1</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#101018;color:#eee;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+       min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 10px 24px}
+  h1{font-size:clamp(22px,4.5vw,40px);letter-spacing:3px;font-style:italic;font-weight:900}
+  h1 span{color:#ffd94d}
+  .sub{opacity:.75;font-size:13px;margin:4px 0 12px;text-align:center}
+  #wrap{width:min(1180px,98vw);aspect-ratio:16/9;border:3px solid #33334d;border-radius:14px;overflow:hidden;background:#191926}
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
+  button{background:#1d1d30;color:#dfe9ff;border:2px solid #3a3a5c;border-radius:999px;
+         padding:8px 16px;font-weight:800;letter-spacing:1px;cursor:pointer;font-size:13px}
+  button:hover{border-color:#ffd94d}
+  .keys{font-size:13px;line-height:1.7;text-align:center;opacity:.9;margin-top:8px}
+  footer{margin-top:14px;font-size:13px;opacity:.8;text-align:center}
+  footer a{color:#ffd94d}
+  #btnTry{background:linear-gradient(180deg,#ffe066,#ffb703);color:#231a00;border-color:#fff3bf;font-size:15px;padding:10px 22px}
+  #btnDemo{background:linear-gradient(180deg,#ff5fa2,#d81b72);color:#fff;border-color:#ffd94d;font-size:15px;padding:10px 22px}
+  #how{display:none;max-width:min(1180px,98vw);background:#1d1d30;border:2px solid #3a3a5c;border-radius:14px;
+       padding:18px 22px;margin-top:12px;font-size:14.5px;line-height:1.65;text-align:left}
+  #how.open{display:block}
+  #how h2{font-size:19px;margin:10px 0 4px;color:#ffd94d}
+  #how code{background:#101018;padding:1px 6px;border-radius:6px;color:#9be7ff}
+  #how .prompt{background:#101018;border-left:4px solid #ffd94d;padding:10px 14px;border-radius:8px;margin:8px 0;font-style:italic}
+</style>
+</head>
+<body>
+<h1>BRAWLERS <span>ENGINE</span> v0.1</h1>
+<p class="sub">No textures. No assets. Just the fight. — Niente texture. Niente asset. Solo il combattimento.</p>
+
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+
+<div class="bar">
+  <button id="btnTry">▶ PROVALO / TRY IT</button>
+  <button id="btnDemo">👀 GUARDA LA DEMO / WATCH DEMO</button>
+  <button id="btnHow">❓ COME FUNZIONA / HOW IT WORKS</button>
+  <button id="btn2p">👥 2 PLAYERS</button>
+  <button id="btnFull">⛶ FULLSCREEN</button>
+</div>
+
+<div id="how">
+  <h2>❓ Come funziona / How it works</h2>
+  <p><b>IT —</b> Questo è un motore per picchiaduro 2D in <b>un solo file HTML</b>, senza texture e senza asset:
+  i lottatori sono sagome disegnate dal codice. Premi <b>▶ PROVALO</b> per combattere contro la CPU,
+  oppure <b>👀 GUARDA LA DEMO</b> e guarda due CPU combattere da sole.
+  Comandi: <code>A/D</code> muoviti, <code>W</code> salto, <code>S</code> accovacciato, <code>F</code> pugno,
+  <code>G</code> calcio, <code>H</code> speciale (25 energia), tieni <b>indietro</b> per parare.</p>
+  <p><b>EN —</b> This is a 2D fighting-game engine in <b>one single HTML file</b>, with no textures and no assets:
+  the fighters are shapes drawn by code. Press <b>▶ TRY IT</b> to fight the CPU,
+  or <b>👀 WATCH DEMO</b> and watch two CPUs fight on their own.
+  Controls: <code>A/D</code> move, <code>W</code> jump, <code>S</code> crouch, <code>F</code> punch,
+  <code>G</code> kick, <code>H</code> special (25 energy), hold <b>back</b> to block.</p>
+  <h2>🍴 Fai il tuo gioco / Make your own game</h2>
+  <p><b>IT —</b> Fai un <b>fork</b> della repository su GitHub, modifica il blocco <code>CONFIG</code> in cima a
+  <code>index.html</code> (titolo, colori, lottatori, statistiche) e pubblicalo gratis con GitHub Pages.
+  Oppure chiedi al tuo <b>Muse</b> di farlo per te, per esempio:</p>
+  <p class="prompt">"Fai un fork di sciascillo/brawlers-engine, rinomina il gioco Neon Brawlers, trasforma i tre
+  lottatori in un robot, un ninja e un pirata, e pubblicalo sulle mie GitHub Pages."</p>
+  <p><b>EN —</b> <b>Fork</b> the repository on GitHub, edit the <code>CONFIG</code> block at the top of
+  <code>index.html</code> (title, colours, fighters, stats) and publish it free with GitHub Pages.
+  Or ask your <b>Muse</b> to do it for you, for example:</p>
+  <p class="prompt">"Fork sciascillo/brawlers-engine, rename the game to Neon Brawlers, turn the three fighters
+  into a robot, a ninja and a pirate, and publish it on my GitHub Pages."</p>
+  <p>🥊 Brawlers Engine by <a href="https://github.com/sciascillo" style="color:#ffd94d">sciascillo</a> · MIT License ·
+  <a href="https://github.com/sciascillo/brawlers-engine" style="color:#ffd94d">github.com/sciascillo/brawlers-engine</a></p>
+</div>
+
+<p class="keys">
+  <b>P1:</b> A/D move · W jump · S crouch · F punch · G kick · H special (25 energy) · hold <b>back</b> to block<br>
+  <b>P2:</b> ←/→ move · ↑ jump · ↓ crouch · , punch · . kick · / special &nbsp;|&nbsp; <b>P</b> pause · <b>Q</b> character select · <b>R</b> rematch
+</p>
+
+<footer>Created by <a href="https://github.com/sciascillo">sciascillo</a> · Fork it and make your own fighting game · MIT License</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   ✏️ EDIT HERE / MODIFICA QUI
+   Everything a fork usually changes lives in this CONFIG block:
+   title, stage colours, fighters (name, colour, stats).
+   Tutto ciò che un fork cambia di solito è in questo blocco CONFIG:
+   titolo, colori dello stage, lottatori (nome, colore, statistiche).
+   ============================================================ */
+const CONFIG = {
+  title: "BRAWLERS ENGINE",
+  credit: "by sciascillo",
+  roundSeconds: 60,
+  roundsToWin: 2,
+  stage: { skyTop:"#23233d", skyBottom:"#3a2b4d", floor:"#2c2c40", line:"#ffd94d" },
+  fighters: [
+    // speed/power/jump are multipliers (1 = normal). maxHp = health.
+    { id:"balanced", name:"BALANCED", color:"#4da3ff", accent:"#dbeafe",
+      speed:1.00, power:1.00, jump:1.00, maxHp:100, specialName:"Energy Wave" },
+    { id:"fast",     name:"FAST",     color:"#3ddc84", accent:"#dcfce7",
+      speed:1.18, power:0.88, jump:1.12, maxHp:92,  specialName:"Swift Bolt" },
+    { id:"heavy",    name:"HEAVY",    color:"#ff5a5a", accent:"#fee2e2",
+      speed:0.88, power:1.22, jump:0.90, maxHp:118, specialName:"Power Blast" },
+  ],
+};
+/* ===================== END OF CONFIG ===================== */
+
+const W=1280,H=720,GROUND=620;
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- input ---------- */
+const keys=new Set(),pressed=new Set();
+addEventListener("keydown",e=>{
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].includes(e.code))e.preventDefault();
+  if(!keys.has(e.code))pressed.add(e.code);
+  keys.add(e.code); audioInit();
+});
+addEventListener("keyup",e=>keys.delete(e.code));
+const P1={left:"KeyA",right:"KeyD",jump:"KeyW",crouch:"KeyS",punch:"KeyF",kick:"KeyG",special:"KeyH"};
+const P2={left:"ArrowLeft",right:"ArrowRight",jump:"ArrowUp",crouch:"ArrowDown",punch:"Comma",kick:"Period",special:"Slash"};
+function human(map){
+  return {left:keys.has(map.left),right:keys.has(map.right),crouch:keys.has(map.crouch),
+          jumpP:pressed.has(map.jump),punchP:pressed.has(map.punch),
+          kickP:pressed.has(map.kick),specialP:pressed.has(map.special)};
+}
+
+/* ---------- tiny synth sounds (no audio files) ---------- */
+let AC=null;
+function audioInit(){ if(AC)return; try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} }
+function beep(f,dur,type,vol,slide){
+  if(!AC)return; const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+  o.type=type||"square"; o.frequency.setValueAtTime(f,t);
+  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+dur);
+  g.gain.setValueAtTime(vol||.08,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+dur);
+}
+const sfx={ hit:()=>beep(160,.12,"triangle",.16,-90), block:()=>beep(520,.08,"square",.07,-160),
+            jump:()=>beep(300,.14,"square",.05,240), special:()=>beep(620,.22,"sawtooth",.07,480),
+            ko:()=>beep(220,.6,"sawtooth",.14,-180) };
+
+/* ---------- game state ---------- */
+const S={screen:"title",mode:"cpu",time:0,phase:"intro",phaseT:0,round:1,wins:[0,0],
+         timer:CONFIG.roundSeconds,announce:"",announceT:0,paused:false,
+         chosen:[0,1],selectStep:0,fighters:[],projectiles:[],particles:[],floaters:[]};
+
+function makeFighter(idx,side){
+  const c=CONFIG.fighters[idx];
+  return {c,side,x:side===0?340:940,y:GROUND,vx:0,vy:0,dir:side===0?1:-1,
+          hp:c.maxHp,energy:40,attack:null,attackT:0,hitDone:false,spawned:false,
+          hurtT:0,blockT:0,blocking:false,crouch:false,ko:false,flash:0,walk:0,
+          aiT:0,aiPlan:"approach"};
+}
+function startMatch(p1,p2,mode){
+  S.mode=mode; S.chosen=[p1,p2]; S.wins=[0,0]; S.round=1; startRound();
+}
+function startRound(){
+  S.fighters=[makeFighter(S.chosen[0],0),makeFighter(S.chosen[1],1)];
+  S.projectiles=[];S.particles=[];S.floaters=[];
+  S.timer=CONFIG.roundSeconds;S.phase="intro";S.phaseT=0;S.screen="fight";S.paused=false;
+  announce("ROUND "+S.round);
+}
+function announce(t){S.announce=t;S.announceT=0;}
+function toSelect(mode){S.mode=mode==="demo"?"cpu":mode;S.screen="select";S.selectStep=0;S.chosen=[-1,-1];}
+
+/* ---------- simple CPU ---------- */
+function ai(f,opp,dt){
+  f.aiT-=dt;
+  const dist=Math.abs(opp.x-f.x),toward=opp.x>f.x?"right":"left",away=toward==="right"?"left":"right";
+  if(f.aiT<=0){
+    f.aiT=rnd(.25,.6); const r=Math.random();
+    if(dist>560)f.aiPlan=r<.7?"approach":(r<.88?"special":"jumpin");
+    else if(dist>300)f.aiPlan=r<.6?"approach":(r<.78?"special":(r<.9?"jumpin":"retreat"));
+    else if(dist>200)f.aiPlan=r<.72?"approach":(r<.86?"retreat":"jumpin");
+    else f.aiPlan=r<.55?"attack":(r<.72?"block":(r<.86?"retreat":"lowattack"));
+    if(opp.attack&&dist<280&&Math.random()<.45)f.aiPlan="block";
+    if(S.projectiles.some(p=>p.owner!==f.side&&Math.abs(p.x-f.x)<320)&&Math.random()<.55)
+      f.aiPlan=Math.random()<.6?"block":"jumpin";
+  }
+  const held={left:false,right:false,crouch:false};
+  const press={jumpP:false,punchP:false,kickP:false,specialP:false};
+  if(f.aiPlan==="approach")held[toward]=true;
+  else if(f.aiPlan==="retreat")held[away]=true;
+  else if(f.aiPlan==="block"){held[away]=true;if(Math.random()<.3)held.crouch=true;}
+  else if(f.aiPlan==="jumpin"){held[toward]=true;if(f.y>=GROUND-1&&Math.random()<.5)press.jumpP=true;}
+  else if(f.aiPlan==="attack"||f.aiPlan==="lowattack"){
+    if(dist>185)held[toward]=true;
+    else if(!f.attack&&f.hurtT<=0){
+      if(f.aiPlan==="lowattack")held.crouch=true;
+      press[Math.random()<.55?"punchP":"kickP"]=true; f.aiPlan="approach"; f.aiT=rnd(.4,.8);
+    }
+  }
+  else if(f.aiPlan==="special"){
+    if(f.energy>=25&&!f.attack&&f.hurtT<=0){press.specialP=true;f.aiPlan="approach";f.aiT=rnd(.5,.9);}
+    else held[toward]=true;
+  }
+  return {...held,...press};
+}
+
+/* ---------- combat ---------- */
+const ATTACKS={
+  punch:  {dur:.34,hitAt:.13,range:150,height:205,dmg:6, energy:6},
+  kick:   {dur:.46,hitAt:.20,range:175,height:150,dmg:9, energy:8},
+  sweep:  {dur:.50,hitAt:.22,range:180,height:60, dmg:8, energy:8},   // crouch + kick
+  cpunch: {dur:.36,hitAt:.14,range:145,height:110,dmg:5, energy:6},   // crouch + punch
+  special:{dur:.55,hitAt:.24,range:0,  height:190,dmg:13,energy:0},   // projectile
+};
+function sparks(x,y,color,n){
+  for(let i=0;i<n;i++)S.particles.push({x,y,vx:rnd(-320,320),vy:rnd(-320,120),t:0,life:rnd(.2,.5),color});
+}
+function floater(x,y,txt,color){S.floaters.push({x,y,txt,color,t:0});}
+function applyHit(att,def,dmg,kind,hx,hy){
+  const away=def.x>=att.x?1:-1;
+  const canBlock=def.y>=GROUND-1&&!def.attack&&def.hurtT<=0&&!def.ko;
+  if(canBlock&&def.blocking){
+    def.hp=Math.max(1,def.hp-Math.max(1,Math.round(dmg*.12)));
+    def.blockT=.2;def.vx=away*260;def.energy=clamp(def.energy+5,0,100);
+    sparks(hx,hy,"#54d8ff",10);floater(def.x,def.y-320,"BLOCK","#54d8ff");sfx.block();return;
+  }
+  const real=Math.round(dmg*att.c.power);
+  def.hp=Math.max(0,def.hp-real);
+  def.hurtT=kind==="punch"||kind==="cpunch"?.3:.44;
+  def.attack=null;def.flash=.13;def.vx=away*(kind==="kick"||kind==="sweep"?440:300);
+  if(def.y<GROUND-1)def.vy=Math.min(def.vy,-160);
+  att.energy=clamp(att.energy+ATTACKS[kind].energy,0,100);
+  def.energy=clamp(def.energy+4,0,100);
+  sparks(hx,hy,kind==="special"?att.c.color:"#ffd94d",kind==="punch"?13:20);
+  floater(def.x,def.y-320,"-"+real,"#fff");sfx.hit();
+}
+function updateFighter(f,opp,input,dt){
+  const c=f.c,grounded=f.y>=GROUND-1;
+  f.dir=opp.x>=f.x?1:-1;
+  f.crouch=!!input.crouch&&grounded&&!f.attack;
+  const back=input.left&&f.dir===1||input.right&&f.dir===-1;
+  f.blocking=back&&grounded&&!f.attack&&f.hurtT<=0;
+
+  if(S.phase==="fight"&&!f.ko&&f.hurtT<=0&&f.blockT<=0){
+    if(!f.attack){
+      if(input.specialP&&f.energy>=25){f.attack="special";f.attackT=0;f.hitDone=false;f.spawned=false;f.energy-=25;sfx.special();}
+      else if(input.punchP){f.attack=f.crouch?"cpunch":"punch";f.attackT=0;f.hitDone=false;}
+      else if(input.kickP){f.attack=f.crouch?"sweep":"kick";f.attackT=0;f.hitDone=false;}
+      else if(input.jumpP&&grounded){f.vy=-1050*c.jump;sfx.jump();}
+    }
+    if(!f.attack&&grounded&&!f.crouch){
+      const sp=330*c.speed;
+      if(input.left){f.vx=-sp;f.walk+=dt*10;}
+      else if(input.right){f.vx=sp;f.walk+=dt*10;}
+      else f.vx*=Math.pow(.0001,dt);
+    }else if(!grounded&&!f.attack){
+      if(input.left)f.vx=Math.max(f.vx-1400*dt,-330*c.speed);
+      if(input.right)f.vx=Math.min(f.vx+1400*dt, 330*c.speed);
+    }
+  }
+
+  if(f.attack){
+    f.attackT+=dt; const a=ATTACKS[f.attack];
+    if(f.attack==="special"&&!f.spawned&&f.attackT>=a.hitAt){
+      f.spawned=true;
+      S.projectiles.push({owner:f.side,x:f.x+f.dir*70,y:f.y-190,vx:f.dir*640,t:0,color:c.color,dmg:a.dmg});
+    }
+    if(f.attack!=="special"&&!f.hitDone&&f.attackT>=a.hitAt){
+      const dx=(opp.x-f.x)*f.dir,dy=Math.abs((opp.y-a.height)-(f.y-a.height));
+      if(dx>20&&dx<a.range&&dy<150&&!opp.ko){
+        f.hitDone=true;applyHit(f,opp,a.dmg,f.attack,f.x+f.dir*a.range*.8,f.y-a.height);
+      }
+    }
+    if(f.attackT>=a.dur)f.attack=null;
+  }
+
+  f.vy+=2600*dt; f.x+=f.vx*dt; f.y+=f.vy*dt;
+  if(f.y>=GROUND){f.y=GROUND;f.vy=0;if(!input.left&&!input.right)f.vx*=Math.pow(.000001,dt);}
+  f.x=clamp(f.x,70,W-70);
+  f.hurtT=Math.max(0,f.hurtT-dt);f.blockT=Math.max(0,f.blockT-dt);f.flash=Math.max(0,f.flash-dt);
+  if(f.hp<=0&&!f.ko){f.ko=true;f.attack=null;}
+}
+function separate(a,b){
+  const dx=b.x-a.x,min=95;
+  if(Math.abs(dx)<min&&Math.abs(a.y-b.y)<160){
+    const push=(min-Math.abs(dx))/2*(dx>=0?1:-1);
+    a.x=clamp(a.x-push,70,W-70);b.x=clamp(b.x+push,70,W-70);
+  }
+}
+
+/* ---------- drawing: pure shapes, zero textures ---------- */
+function drawStage(){
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,CONFIG.stage.skyTop);g.addColorStop(1,CONFIG.stage.skyBottom);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,.10)";                 // placeholder skyline
+  for(let i=0;i<9;i++){const bw=110,bh=170+((i*73)%190);ctx.fillRect(i*150+10,GROUND-bh,bw,bh);}
+  ctx.fillStyle=CONFIG.stage.floor;ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.fillStyle=CONFIG.stage.line;ctx.fillRect(0,GROUND,W,4);
+  ctx.fillStyle="rgba(255,255,255,.16)";
+  for(let x=60;x<W;x+=120)ctx.fillRect(x,GROUND+34,64,5);
+}
+function limb(x1,y1,x2,y2,w,color){
+  ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+}
+function drawFighter(f){
+  const c=f.c,d=f.dir,t=S.time;
+  const crouch=f.crouch?46:0, ko=f.ko;
+  const hipY=f.y-(ko?26:118-crouch), shY=f.y-(ko?34:212-crouch), headY=shY-42;
+  const lean=f.attack?14*d:(f.hurtT>0?-12*d:4*d);
+  const bob=f.y<GROUND-1?0:Math.sin(t*6+f.side*2)*3;
+  ctx.fillStyle="rgba(0,0,0,.35)";                        // shadow
+  ctx.beginPath();ctx.ellipse(f.x,GROUND+16,66,12,0,0,Math.PI*2);ctx.fill();
+  const body=f.flash>0?"#ffffff":c.color, skin=f.flash>0?"#fff":c.accent;
+  const walkSwing=Math.sin(f.walk)*26;
+  // legs
+  if(ko){ limb(f.x,hipY,f.x-70*d,f.y-6,20,body); limb(f.x,hipY,f.x+58*d,f.y-2,20,body); }
+  else if(f.attack==="kick"||f.attack==="sweep"){
+    const ext=f.attack==="sweep"?86:78, fy=f.attack==="sweep"?f.y-14:f.y-120;
+    limb(f.x,hipY,f.x-24*d,f.y,20,body); limb(f.x,hipY,f.x+ext*d,fy,20,body);
+  }else if(f.y<GROUND-1){ limb(f.x,hipY,f.x+34*d,f.y-58,20,body); limb(f.x,hipY,f.x-30*d,f.y-84,20,body); }
+  else if(f.crouch){ limb(f.x,hipY,f.x+52*d,f.y-4,20,body); limb(f.x,hipY,f.x-44*d,f.y-4,20,body); }
+  else{ limb(f.x,hipY,f.x+(24+walkSwing)*d,f.y,20,body); limb(f.x,hipY,f.x+(-24-walkSwing)*d,f.y,20,body); }
+  // torso + head
+  limb(f.x,hipY,f.x+lean,shY+bob,30,body);
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(f.x+lean+6*d,headY+bob,25,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=body;ctx.fillRect(f.x+lean+6*d-25,headY+bob-26,50,13);   // headband
+  ctx.fillStyle="#111";ctx.fillRect(f.x+lean+(d>0?12:-20),headY+bob-4,8,6); // eye
+  // arms
+  const sx=f.x+lean,sy=shY+8+bob;
+  if(ko){ limb(sx,sy,sx-56*d,sy+22,16,body); limb(sx,sy,sx+48*d,sy+30,16,body); }
+  else if(f.attack==="punch"||f.attack==="cpunch"){
+    limb(sx,sy,sx+86*d,sy+6,16,body); limb(sx,sy,sx-26*d,sy+34,16,body);
+    ctx.fillStyle=skin;ctx.beginPath();ctx.arc(sx+92*d,sy+6,13,0,Math.PI*2);ctx.fill();
+  }else if(f.attack==="special"){
+    limb(sx,sy,sx+62*d,sy+2,16,body); limb(sx,sy,sx+58*d,sy+26,16,body);
+    ctx.fillStyle=c.color;ctx.globalAlpha=.75;
+    ctx.beginPath();ctx.arc(sx+78*d,sy+14,20+Math.sin(t*30)*4,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  }else if(f.blocking){
+    limb(sx,sy,sx+40*d,sy-16,16,body); limb(sx,sy,sx+40*d,sy+36,16,body);
+    ctx.strokeStyle="#54d8ff";ctx.lineWidth=4;ctx.globalAlpha=.8;
+    ctx.beginPath();ctx.arc(f.x+34*d,f.y-150,86,-1.1,1.1,d<0);ctx.stroke();ctx.globalAlpha=1;
+  }else{
+    const sway=Math.sin(t*6+f.side*2)*6;
+    limb(sx,sy,sx+42*d,sy+26+sway,16,body); limb(sx,sy,sx+30*d,sy+48-sway,16,body);
+    ctx.fillStyle=skin;
+    ctx.beginPath();ctx.arc(sx+46*d,sy+26+sway,12,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(sx+34*d,sy+48-sway,12,0,Math.PI*2);ctx.fill();
+  }
+}
+function bar(x,y,w,h,frac,color,flip){
+  ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(x-3,y-3,w+6,h+6);
+  ctx.fillStyle="#3a3a4d";ctx.fillRect(x,y,w,h);
+  ctx.fillStyle=color;const fw=w*clamp(frac,0,1);
+  ctx.fillRect(flip?x+w-fw:x,y,fw,h);
+}
+function drawHUD(){
+  const[a,b]=S.fighters;
+  bar(40,34,500,26,a.hp/a.c.maxHp,"#ffd94d",false);
+  bar(W-540,34,500,26,b.hp/b.c.maxHp,"#ffd94d",true);
+  bar(40,70,320,13,a.energy/100,"#54d8ff",false);
+  bar(W-360,70,320,13,b.energy/100,"#54d8ff",true);
+  ctx.fillStyle="#fff";ctx.font="900 30px system-ui";ctx.textAlign="left";
+  ctx.fillText(a.c.name,42,112);ctx.textAlign="right";ctx.fillText(b.c.name,W-42,112);
+  ctx.textAlign="center";ctx.font="900 54px system-ui";
+  ctx.fillText(Math.ceil(S.timer),W/2,86);
+  ctx.font="900 26px system-ui";ctx.fillStyle="#ffd94d";
+  ctx.fillText("●".repeat(S.wins[0])+"○".repeat(CONFIG.roundsToWin-S.wins[0]),150,140);
+  ctx.fillText("●".repeat(S.wins[1])+"○".repeat(CONFIG.roundsToWin-S.wins[1]),W-150,140);
+  if(S.announce&&S.announceT<1.4){
+    ctx.font="italic 900 92px system-ui";ctx.fillStyle="#fff";
+    ctx.strokeStyle="#000";ctx.lineWidth=10;
+    ctx.strokeText(S.announce,W/2,330);ctx.fillText(S.announce,W/2,330);
+  }
+  if(S.paused){ctx.font="900 60px system-ui";ctx.fillStyle="#fff";ctx.fillText("PAUSE",W/2,360);}
+}
+function drawTitle(){
+  drawStage();
+  ctx.textAlign="center";ctx.fillStyle="#fff";
+  ctx.font="italic 900 96px system-ui";ctx.fillText(CONFIG.title,W/2,250);
+  ctx.font="700 30px system-ui";ctx.fillStyle="#ffd94d";
+  ctx.fillText("v0.1 · no textures, just the fight",W/2,305);
+  ctx.font="600 26px system-ui";ctx.fillStyle="#eee";
+  ctx.fillText("Press ENTER for VS CPU · press 2 for 2 players",W/2,420);
+  ctx.fillText("Premi INVIO contro la CPU · premi 2 per due giocatori",W/2,462);
+  ctx.font="600 22px system-ui";ctx.fillStyle="#aaa";
+  ctx.fillText(CONFIG.credit+" · fork it and make your own game",W/2,640);
+  const demo=[makeFighter(0,0),makeFighter(2,1)];
+  demo[0].x=430;demo[1].x=850;demo.forEach(drawFighter);
+}
+function drawSelect(){
+  drawStage();
+  ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="italic 900 56px system-ui";
+  ctx.fillText(S.selectStep===0?"PLAYER 1 — CHOOSE YOUR FIGHTER":"PLAYER 2 — CHOOSE YOUR FIGHTER",W/2,120);
+  CONFIG.fighters.forEach((c,i)=>{
+    const x=240+i*400;
+    ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(x-150,190,300,380);
+    ctx.strokeStyle=c.color;ctx.lineWidth=4;ctx.strokeRect(x-150,190,300,380);
+    const f=makeFighter(i,0);f.x=x;f.y=520;drawFighter(f);
+    ctx.fillStyle="#fff";ctx.font="900 34px system-ui";ctx.fillText(c.name,x,255);
+    ctx.font="600 21px system-ui";ctx.fillStyle="#ccc";
+    ctx.fillText("HP "+c.maxHp+" · SPD "+c.speed.toFixed(2)+" · POW "+c.power.toFixed(2),x,300);
+    ctx.fillText("Special: "+c.specialName,x,540);
+    ctx.fillStyle="#ffd94d";ctx.font="900 30px system-ui";ctx.fillText("["+(i+1)+"]",x,610);
+  });
+  ctx.fillStyle="#eee";ctx.font="600 24px system-ui";
+  ctx.fillText("Press 1, 2 or 3 — or click a fighter · Premi 1, 2 o 3 — o clicca un lottatore",W/2,665);
+}
+
+/* ---------- main loop ---------- */
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.033,(now-last)/1000);last=now;S.time+=dt;S.announceT+=dt;
+
+  if(S.screen==="title"){
+    if(pressed.has("Enter"))toSelect("cpu");
+    if(pressed.has("Digit2"))toSelect("2p");
+    drawTitle();
+  }else if(S.screen==="select"){
+    for(let i=0;i<CONFIG.fighters.length;i++)
+      if(pressed.has("Digit"+(i+1)))pick(i);
+    drawSelect();
+  }else{ // fight
+    if(pressed.has("KeyP"))S.paused=!S.paused;
+    if(pressed.has("KeyQ"))toSelect(S.mode);
+    if(pressed.has("KeyR")&&S.phase==="end")startMatch(S.chosen[0],S.chosen[1],S.mode);
+    if(!S.paused){
+      const[a,b]=S.fighters;
+      S.phaseT+=dt;
+      if(S.phase==="intro"&&S.phaseT>1.1){S.phase="fight";announce("FIGHT!");}
+      if(S.phase==="fight"){
+        S.timer-=dt;
+        const inA=S.mode==="demo"?ai(a,b,dt):human(P1);
+        const inB=S.mode==="cpu"||S.mode==="demo"?ai(b,a,dt):human(P2);
+        updateFighter(a,b,inA,dt);updateFighter(b,a,inB,dt);separate(a,b);
+        for(const p of S.projectiles){
+          p.x+=p.vx*dt;p.t+=dt;
+          const def=S.fighters[1-p.owner],att=S.fighters[p.owner];
+          if(!def.ko&&Math.abs(p.x-def.x)<62&&Math.abs(p.y-(def.y-170))<130){
+            p.t=99;applyHit(att,def,p.dmg,"special",p.x,p.y);
+          }
+        }
+        S.projectiles=S.projectiles.filter(p=>p.t<2.2&&p.x>-60&&p.x<W+60);
+        if(a.ko||b.ko||S.timer<=0){
+          S.phase="end";S.phaseT=0;
+          const winner=a.ko?1:b.ko?0:(a.hp/a.c.maxHp>=b.hp/b.c.maxHp?0:1);
+          S.wins[winner]++;announce(a.ko||b.ko?"K.O.!":"TIME!");
+          if(a.ko||b.ko)sfx.ko(); S.winner=winner;
+        }
+      }else if(S.phase==="end"){
+        updateFighter(a,b,{},dt);updateFighter(b,a,{},dt);
+        if(S.phaseT>2.2){
+          if(S.wins[S.winner]>=CONFIG.roundsToWin){
+            announce(S.fighters[S.winner].c.name+" WINS!");
+            if(S.phaseT>4.4){
+              if(S.mode==="demo")startDemo(); else toSelect(S.mode);
+            }
+          }else{S.round++;startRound();}
+        }
+      }
+      for(const p of S.particles){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=900*dt;}
+      S.particles=S.particles.filter(p=>p.t<p.life);
+      for(const f of S.floaters){f.t+=dt;f.y-=55*dt;}
+      S.floaters=S.floaters.filter(f=>f.t<.9);
+    }
+    drawStage();
+    for(const p of S.projectiles){
+      ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,24,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(p.x,p.y,11,0,Math.PI*2);ctx.fill();
+    }
+    S.fighters.forEach(drawFighter);
+    for(const p of S.particles){ctx.fillStyle=p.color;ctx.fillRect(p.x-3,p.y-3,6,6);}
+    ctx.textAlign="center";ctx.font="900 26px system-ui";
+    for(const f of S.floaters){ctx.fillStyle=f.color;ctx.fillText(f.txt,f.x,f.y);}
+    drawHUD();
+  }
+  pressed.clear();
+}
+function pick(i){
+  audioInit();
+  if(S.selectStep===0){
+    S.chosen[0]=i;
+    if(S.mode==="cpu"){
+      let cpu;do{cpu=Math.floor(Math.random()*CONFIG.fighters.length);}while(cpu===i);
+      startMatch(i,cpu,"cpu");
+    }else S.selectStep=1;
+  }else startMatch(S.chosen[0],i,"2p");
+}
+canvas.addEventListener("pointerdown",e=>{
+  audioInit();
+  const r=canvas.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  if(S.screen==="title")toSelect("cpu");
+  else if(S.screen==="select"&&y>190&&y<570){
+    const i=Math.floor((x-90)/400);
+    if(i>=0&&i<CONFIG.fighters.length)pick(i);
+  }
+});
+function startDemo(){
+  audioInit();
+  let a=Math.floor(Math.random()*CONFIG.fighters.length),b;
+  do{b=Math.floor(Math.random()*CONFIG.fighters.length);}while(b===a);
+  startMatch(a,b,"demo"); announce("DEMO — CPU VS CPU");
+}
+document.getElementById("btnTry").onclick=()=>{audioInit();toSelect("cpu");};
+document.getElementById("btnDemo").onclick=startDemo;
+document.getElementById("btnHow").onclick=()=>{
+  const p=document.getElementById("how");
+  p.classList.toggle("open");
+  if(p.classList.contains("open"))p.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+document.getElementById("btn2p").onclick=()=>{audioInit();toSelect("2p");};
+document.getElementById("btnFull").onclick=()=>{
+  const w=document.getElementById("wrap");
+  if(document.fullscreenElement)document.exitFullscreen();else w.requestFullscreen&&w.requestFullscreen();
+};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
